@@ -1,6 +1,6 @@
 package main
 
-import "user-services/cmd"
+import "pusaka-backend/cmd"
 
 func main() {
 	cmd.Run()

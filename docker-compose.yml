@@ -1,7 +1,7 @@
 name: field-booking # change this to your app name
 services:
   user-service: # change this to your service name
-    container_name: user-service # change this to your service name
+    container_name: pusaka-backend # change this to your service name
     # image: rakaprdana/user-service:1 # change this to your image name
     platform: linux/amd64
     build:

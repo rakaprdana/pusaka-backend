@@ -1,4 +1,4 @@
-module user-services
+module pusaka-backend
 
 go 1.26.7
 
