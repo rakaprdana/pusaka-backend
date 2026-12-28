@@ -1,7 +1,7 @@
 package repositories
 
 import (
-	repositories "user-services/repositories/user"
+	repositories "pusaka-backend/repositories/user"
 
 	"gorm.io/gorm"
 )

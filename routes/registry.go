@@ -1,8 +1,8 @@
 package routes
 
 import (
-	controllers "user-services/controllers"
-	routes "user-services/routes/user"
+	controllers "pusaka-backend/controllers"
+	routes "pusaka-backend/routes/user"
 
 	"github.com/gin-gonic/gin"
 )

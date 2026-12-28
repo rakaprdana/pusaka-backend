@@ -8,11 +8,11 @@ import (
 	"net/http"
 	"strings"
 
-	response "user-services/common/reponses"
-	"user-services/config"
-	"user-services/constants"
-	constErr "user-services/constants/errors"
-	services "user-services/services/users"
+	response "pusaka-backend/common/reponses"
+	"pusaka-backend/config"
+	"pusaka-backend/constants"
+	constErr "pusaka-backend/constants/errors"
+	services "pusaka-backend/services/users"
 
 	"github.com/didip/tollbooth"
 	"github.com/didip/tollbooth/limiter"

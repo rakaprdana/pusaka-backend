@@ -3,10 +3,10 @@ package repositories
 import (
 	"context"
 	"errors"
-	commonErr "user-services/common/errors"
-	constErr "user-services/constants/errors"
-	"user-services/domain/dto"
-	"user-services/domain/models"
+	commonErr "pusaka-backend/common/errors"
+	constErr "pusaka-backend/constants/errors"
+	"pusaka-backend/domain/dto"
+	"pusaka-backend/domain/models"
 
 	"github.com/google/uuid"
 	"gorm.io/gorm"
