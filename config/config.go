@@ -2,7 +2,7 @@ package config
 
 import (
 	"os"
-	"user-services/common/utils"
+	"pusaka-backend/common/utils"
 
 	"github.com/sirupsen/logrus"
 )

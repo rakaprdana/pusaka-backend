@@ -2,10 +2,10 @@ package controllers
 
 import (
 	"net/http"
-	commErr "user-services/common/errors"
-	response "user-services/common/reponses"
-	"user-services/domain/dto"
-	"user-services/services"
+	commErr "pusaka-backend/common/errors"
+	response "pusaka-backend/common/reponses"
+	"pusaka-backend/domain/dto"
+	"pusaka-backend/services"
 
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"

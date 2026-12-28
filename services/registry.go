@@ -1,8 +1,8 @@
 package services
 
 import (
-	"user-services/repositories"
-	services "user-services/services/users"
+	"pusaka-backend/repositories"
+	services "pusaka-backend/services/users"
 )
 
 type Registry struct {

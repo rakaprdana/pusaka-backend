@@ -2,8 +2,8 @@ package reponses
 
 import (
 	"net/http"
-	"user-services/constants"
-	"user-services/constants/errors"
+	"pusaka-backend/constants"
+	"pusaka-backend/constants/errors"
 
 	"github.com/gin-gonic/gin"
 )

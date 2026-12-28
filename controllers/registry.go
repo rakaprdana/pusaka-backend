@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	controller "user-services/controllers/users"
-	"user-services/services"
+	controller "pusaka-backend/controllers/users"
+	"pusaka-backend/services"
 )
 
 type Registry struct {
