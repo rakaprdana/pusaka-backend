@@ -12,6 +12,7 @@ type SkripsiRequest struct {
 	Category constants.Category `form:"category" validate:"required"`
 	Author   string             `form:"author" validate:"required"`
 	Title    string             `form:"title" validate:"required"`
+	Abstract string             `form:"abstract" validate:"required"`
 	Location LocationRequest    `form:"location" validate:"required"`
 }
 
@@ -26,6 +27,7 @@ type SkripsiResponse struct {
 	Category  constants.Category `json:"category"`
 	Author    string             `json:"author"`
 	Title     string             `json:"title"`
+	Abstract  string             `json:"abstract"`
 	Location  LocationRequest    `json:"location"`
 	CreatedAt *time.Time         `json:"created_at"`
 	UpdatedAt *time.Time         `json:"updated_at"`
@@ -44,6 +46,7 @@ type SkripsiDetailResponse struct {
 	Category  constants.Category `json:"category"`
 	Author    string             `json:"author"`
 	Title     string             `json:"title"`
+	Abstract  string             `json:"abstract"`
 	Location  LocationRequest    `json:"location"`
 	CreatedAt *time.Time         `json:"created_at"`
 	UpdatedAt *time.Time         `json:"updated_at"`
