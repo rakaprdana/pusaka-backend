@@ -50,5 +50,4 @@ func HttpResponse(param ParamHTTPResp) {
 		Data:    param.Data,
 	})
 
-	return
 }
