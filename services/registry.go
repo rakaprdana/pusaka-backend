@@ -2,22 +2,27 @@ package services
 
 import (
 	"pusaka-backend/repositories"
-	services "pusaka-backend/services/users"
+	skripsi "pusaka-backend/services/skripsi"
+	user "pusaka-backend/services/users"
 )
 
 type Registry struct {
 	repository repositories.IRepositoryRegistry
 }
 
-// GetUser implements [IServiceRegistry].
-func (r *Registry) GetUser() services.IUserService {
-	return services.NewUserService(r.repository)
-}
-
 type IServiceRegistry interface {
-	GetUser() services.IUserService
+	GetUser() user.IUserService
+	GetSkripsi() skripsi.ISkripsiService
 }
 
 func NewServiceRegistry(repository repositories.IRepositoryRegistry) IServiceRegistry {
 	return &Registry{repository: repository}
+}
+
+func (r *Registry) GetUser() user.IUserService {
+	return user.NewUserService(r.repository)
+}
+
+func (r *Registry) GetSkripsi() skripsi.ISkripsiService {
+	return skripsi.NewSkripsiService(r.repository)
 }
