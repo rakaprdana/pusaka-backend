@@ -42,6 +42,7 @@ var command = &cobra.Command{
 		err = db.AutoMigrate(
 			&models.Role{},
 			&models.User{},
+			&models.Skripsi{},
 		)
 
 		if err != nil {
@@ -65,7 +66,7 @@ var command = &cobra.Command{
 		router.GET("/", func(ctx *gin.Context) {
 			ctx.JSON(http.StatusOK, response.Response{
 				Status:  constants.Success,
-				Message: "Welcome to user service (PUSAKA Backend)",
+				Message: "Welcome to PUSAKA backend service",
 			})
 		})
 		router.Use(func(ctx *gin.Context) {
