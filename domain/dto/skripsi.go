@@ -8,6 +8,7 @@ import (
 )
 
 type SkripsiRequest struct {
+	UUID     string             `form:"uuid"`
 	NIM      string             `form:"nim" validate:"required"`
 	Category constants.Category `form:"category" validate:"required"`
 	Author   string             `form:"author" validate:"required"`
