@@ -1,7 +1,8 @@
 package controllers
 
 import (
-	controller "pusaka-backend/controllers/users"
+	skripsi "pusaka-backend/controllers/skripsi"
+	user "pusaka-backend/controllers/user"
 	"pusaka-backend/services"
 )
 
@@ -9,15 +10,19 @@ type Registry struct {
 	service services.IServiceRegistry
 }
 
-// GetUserController implements [IUserController].
-func (r *Registry) GetUserController() controller.IUserController {
-	return controller.NewUserController(r.service)
-}
-
 type IControllerRegistry interface {
-	GetUserController() controller.IUserController
+	GetUserController() user.IUserController
+	GetSkripsiController() skripsi.ISkripsiController
 }
 
 func NewControlerRegistry(service services.IServiceRegistry) IControllerRegistry {
 	return &Registry{service: service}
+}
+
+func (r *Registry) GetUserController() user.IUserController {
+	return user.NewUserController(r.service)
+}
+
+func (r *Registry) GetSkripsiController() skripsi.ISkripsiController {
+	return skripsi.NewSkripsiController(r.service)
 }

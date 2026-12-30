@@ -2,7 +2,8 @@ package routes
 
 import (
 	controllers "pusaka-backend/controllers"
-	routes "pusaka-backend/routes/user"
+	skripsi "pusaka-backend/routes/skripsi"
+	user "pusaka-backend/routes/user"
 
 	"github.com/gin-gonic/gin"
 )
@@ -10,11 +11,6 @@ import (
 type Registry struct {
 	group      *gin.RouterGroup
 	controller controllers.IControllerRegistry
-}
-
-// Serve implements [IRouteRegistry].
-func (r *Registry) Serve() {
-	r.userRoute().Run()
 }
 
 type IRouteRegistry interface {
@@ -25,6 +21,15 @@ func NewRouteRegistry(controller controllers.IControllerRegistry, group *gin.Rou
 	return &Registry{controller: controller, group: group}
 }
 
-func (r *Registry) userRoute() routes.IUserRoute {
-	return routes.NewUserRoute(r.controller, r.group)
+func (r *Registry) userRoute() user.IUserRoute {
+	return user.NewUserRoute(r.controller, r.group)
+}
+
+func (r *Registry) skripsiRoute() skripsi.ISkripsiRoute {
+	return skripsi.NewSkripsiRoute(r.controller, r.group)
+}
+
+func (r *Registry) Serve() {
+	r.userRoute().Run()
+	r.skripsiRoute().Run()
 }
