@@ -19,7 +19,7 @@ type SkripsiRequest struct {
 
 type LocationRequest struct {
 	CabinetNumber int `form:"cabinetNumber" validate:"required"`
-	DrawerNumber  int `form:"DrawerNumber" validate:"required"`
+	DrawerNumber  int `form:"drawerNumber" validate:"required"`
 }
 
 type SkripsiResponse struct {

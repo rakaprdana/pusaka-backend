@@ -29,6 +29,31 @@ func NewSkripsiService(repository repositories.IRepositoryRegistry) ISkripsiServ
 	}
 }
 
+func (s *SkripsiService) isNIMExists(ctx context.Context, nimUser string) bool {
+	nim, err := s.repository.GetSkripsi().FindByNim(ctx, nimUser)
+	if err != nil {
+		return false
+	}
+
+	if nim != nil {
+		return true
+	}
+	return false
+}
+
+func (s *SkripsiService) isTitleSkripsiExists(ctx context.Context, titleSkripsi string) bool {
+	title, err := s.repository.GetSkripsi().FindByTitle(ctx, titleSkripsi)
+	if err != nil {
+		return false
+	}
+
+	if title != nil {
+		return true
+	}
+
+	return false
+}
+
 func (s *SkripsiService) GetAllSkripsi(ctx context.Context, param *dto.SkripsiRequestParam) (
 	*utils.PaginatioResult,
 	error,
@@ -108,6 +133,14 @@ func (s *SkripsiService) Create(ctx context.Context, req *dto.SkripsiRequest) (
 
 		if err != nil {
 			return err
+		}
+
+		if s.isNIMExists(ctx, req.NIM) {
+			return constErr.ErrNIMExists
+		}
+
+		if s.isTitleSkripsiExists(ctx, req.Title) {
+			return constErr.ErrSkripsiExists
 		}
 
 		return nil

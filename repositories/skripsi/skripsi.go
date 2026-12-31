@@ -24,6 +24,8 @@ type ISkripsiRepostiory interface {
 	Create(context.Context, *models.Skripsi) (*models.Skripsi, error)
 	Update(context.Context, string, *models.Skripsi) (*models.Skripsi, error)
 	Delete(context.Context, string) error
+	FindByNim(context.Context, string) (*models.Skripsi, error)
+	FindByTitle(context.Context, string) (*models.Skripsi, error)
 }
 
 func NewSkripsiRepository(db *gorm.DB) ISkripsiRepostiory {
@@ -147,4 +149,32 @@ func (s *SkripsiRepository) Delete(ctx context.Context, uuid string) error {
 	}
 
 	return nil
+}
+
+func (s *SkripsiRepository) FindByNim(ctx context.Context, nimUser string) (
+	*models.Skripsi,
+	error,
+) {
+	var nim models.Skripsi
+	if err := s.db.WithContext(ctx).Where("nim =?", nimUser).First(&nim).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, constErr.ErrNIMExists
+		}
+		return nil, commErr.WrapError(constErr.ErrSQLError)
+	}
+	return &nim, nil
+}
+func (s *SkripsiRepository) FindByTitle(ctx context.Context, titleSkripsi string) (
+	*models.Skripsi,
+	error,
+) {
+	var title models.Skripsi
+	if err := s.db.WithContext(ctx).Where("title =?", titleSkripsi).First(&title).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, constErr.ErrSkripsiNotFound
+		}
+		return nil, commErr.WrapError(constErr.ErrSQLError)
+	}
+
+	return &title, nil
 }

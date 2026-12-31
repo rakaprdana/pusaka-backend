@@ -29,7 +29,7 @@ func NewSkripsiRoute(
 func (s *SkripsiRoute) Run() {
 	group := s.group.Group("/skripsi")
 
-	group.GET("", s.controller.GetSkripsiController().GetAllSkripsi)
+	group.GET("/pagination", s.controller.GetSkripsiController().GetAllSkripsi)
 	group.GET("/:uuid", s.controller.GetSkripsiController().GetByUUID)
 	group.POST("/", middlewares.Authenticated(), s.controller.GetSkripsiController().Create)
 	group.PUT("/:uuid", middlewares.Authenticated(), s.controller.GetSkripsiController().Update)

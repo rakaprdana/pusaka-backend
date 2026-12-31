@@ -96,7 +96,7 @@ func (s *SkripsiController) GetByUUID(c *gin.Context) {
 }
 func (s *SkripsiController) Create(c *gin.Context) {
 	req := &dto.SkripsiRequest{}
-	err := c.ShouldBindJSON(req)
+	err := c.ShouldBind(req)
 	if err != nil {
 		response.HttpResponse(response.ParamHTTPResp{
 			Code: http.StatusBadRequest,
@@ -128,6 +128,7 @@ func (s *SkripsiController) Create(c *gin.Context) {
 			Err:  err,
 			Gin:  c,
 		})
+		return
 	}
 
 	response.HttpResponse(response.ParamHTTPResp{
