@@ -12,6 +12,14 @@ type UserRoute struct {
 	group      *gin.RouterGroup
 }
 
+type IUserRoute interface {
+	Run()
+}
+
+func NewUserRoute(controller controllers.IControllerRegistry, group *gin.RouterGroup) IUserRoute {
+	return &UserRoute{controller: controller, group: group}
+}
+
 // Run implements [IUserRoute].
 func (u *UserRoute) Run() {
 	group := u.group.Group("/auth")
@@ -21,12 +29,4 @@ func (u *UserRoute) Run() {
 	group.POST("/register", u.controller.GetUserController().Register)
 	group.PUT("/:uuid", middlewares.Authenticated(), u.controller.GetUserController().Update)
 
-}
-
-type IUserRoute interface {
-	Run()
-}
-
-func NewUserRoute(controller controllers.IControllerRegistry, group *gin.RouterGroup) IUserRoute {
-	return &UserRoute{controller: controller, group: group}
 }

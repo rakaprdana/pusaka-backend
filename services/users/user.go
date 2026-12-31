@@ -19,39 +19,47 @@ type UserService struct {
 	repository repositories.IRepositoryRegistry
 }
 
-// GetUserByUUID implements [IUserService].
-func (u *UserService) GetUserByUUID(ctx context.Context, uuid string) (*dto.UserResponse, error) {
-	user, err := u.repository.GetUser().FindByUUID(ctx, uuid)
-	if err != nil {
-		return nil, err
-	}
-
-	data := dto.UserResponse{
-		UUID:     user.UUID,
-		Name:     user.Name,
-		Username: user.Username,
-		Email:    user.Email,
-	}
-
-	return &data, nil
+type IUserService interface {
+	Login(context.Context, *dto.LoginRequest) (*dto.LoginResponse, error)
+	Register(context.Context, *dto.RegisterRequest) (*dto.RegisterResponse, error)
+	Update(context.Context, *dto.UpdateUserRequest, string) (*dto.UserResponse, error)
+	GetUserLogin(context.Context) (*dto.UserResponse, error)
+	GetUserByUUID(context.Context, string) (*dto.UserResponse, error)
 }
 
-// GetUserLogin implements [IUserService].
-func (u *UserService) GetUserLogin(ctx context.Context) (*dto.UserResponse, error) {
-	var (
-		userLogin = ctx.Value(constants.UserLogin).(*dto.UserResponse)
-		data      dto.UserResponse
-	)
+type Claims struct {
+	User *dto.UserResponse
+	jwt.RegisteredClaims
+}
 
-	data = dto.UserResponse{
-		UUID:     userLogin.UUID,
-		Name:     userLogin.Name,
-		Username: userLogin.Username,
-		Email:    userLogin.Email,
-		Role:     userLogin.Role,
+func NewUserService(repository repositories.IRepositoryRegistry) IUserService {
+	return &UserService{repository: repository}
+}
+
+func (u *UserService) isUsernameExist(ctx context.Context, username string) bool {
+	user, err := u.repository.GetUser().FindByUsername(ctx, username)
+	if err != nil {
+		return false
 	}
 
-	return &data, nil
+	if user != nil {
+		return true
+	}
+
+	return false
+}
+
+func (u *UserService) isEmailExist(ctx context.Context, email string) bool {
+	user, err := u.repository.GetUser().FindByEmail(ctx, email)
+	if err != nil {
+		return false
+	}
+
+	if user != nil {
+		return true
+	}
+
+	return false
 }
 
 // Login implements [IUserService].
@@ -212,45 +220,37 @@ func (u *UserService) Update(ctx context.Context, req *dto.UpdateUserRequest, uu
 	return &data, nil
 }
 
-type IUserService interface {
-	Login(context.Context, *dto.LoginRequest) (*dto.LoginResponse, error)
-	Register(context.Context, *dto.RegisterRequest) (*dto.RegisterResponse, error)
-	Update(context.Context, *dto.UpdateUserRequest, string) (*dto.UserResponse, error)
-	GetUserLogin(context.Context) (*dto.UserResponse, error)
-	GetUserByUUID(context.Context, string) (*dto.UserResponse, error)
+// GetUserLogin implements [IUserService].
+func (u *UserService) GetUserLogin(ctx context.Context) (*dto.UserResponse, error) {
+	var (
+		userLogin = ctx.Value(constants.UserLogin).(*dto.UserResponse)
+		data      dto.UserResponse
+	)
+
+	data = dto.UserResponse{
+		UUID:     userLogin.UUID,
+		Name:     userLogin.Name,
+		Username: userLogin.Username,
+		Email:    userLogin.Email,
+		Role:     userLogin.Role,
+	}
+
+	return &data, nil
 }
 
-type Claims struct {
-	User *dto.UserResponse
-	jwt.RegisteredClaims
-}
-
-func NewUserService(repository repositories.IRepositoryRegistry) IUserService {
-	return &UserService{repository: repository}
-}
-
-func (u *UserService) isUsernameExist(ctx context.Context, username string) bool {
-	user, err := u.repository.GetUser().FindByUsername(ctx, username)
+// GetUserByUUID implements [IUserService].
+func (u *UserService) GetUserByUUID(ctx context.Context, uuid string) (*dto.UserResponse, error) {
+	user, err := u.repository.GetUser().FindByUUID(ctx, uuid)
 	if err != nil {
-		return false
+		return nil, err
 	}
 
-	if user != nil {
-		return true
+	data := dto.UserResponse{
+		UUID:     user.UUID,
+		Name:     user.Name,
+		Username: user.Username,
+		Email:    user.Email,
 	}
 
-	return false
-}
-
-func (u *UserService) isEmailExist(ctx context.Context, email string) bool {
-	user, err := u.repository.GetUser().FindByEmail(ctx, email)
-	if err != nil {
-		return false
-	}
-
-	if user != nil {
-		return true
-	}
-
-	return false
+	return &data, nil
 }

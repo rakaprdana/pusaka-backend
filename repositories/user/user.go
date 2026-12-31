@@ -16,55 +16,19 @@ type UserRepository struct {
 	db *gorm.DB
 }
 
-// FindByEmail implements [IUserRepository].
-func (r *UserRepository) FindByEmail(ctx context.Context, email string) (*models.User, error) {
-	var user models.User
-	err := r.db.WithContext(ctx).
-		Preload("Role").
-		Where("email = ?", email).
-		First(&user).Error
-	if err != nil {
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, constErr.ErrUserNotFound
-		}
-		return nil, commonErr.WrapError(constErr.ErrSQLError)
-	}
-
-	return &user, nil
+type IUserRepository interface {
+	Register(context.Context, *dto.RegisterRequest) (*models.User, error)
+	Update(context.Context, *dto.UpdateUserRequest, string) (*models.User, error)
+	FindByUsername(context.Context, string) (*models.User, error)
+	FindByEmail(context.Context, string) (*models.User, error)
+	FindByUUID(context.Context, string) (*models.User, error)
 }
 
-// FindByUUID implements [IUserRepository].
-func (r *UserRepository) FindByUUID(ctx context.Context, uuid string) (*models.User, error) {
-	var user models.User
-	err := r.db.WithContext(ctx).
-		Preload("Role").
-		Where("uuid = ?", uuid).
-		First(&user).Error
-	if err != nil {
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, constErr.ErrUserNotFound
-		}
-		return nil, commonErr.WrapError(constErr.ErrSQLError)
+// Constructor
+func NewUserRepository(db *gorm.DB) IUserRepository {
+	return &UserRepository{
+		db: db,
 	}
-
-	return &user, nil
-}
-
-// FindByUsername implements [IUserRepository].
-func (r *UserRepository) FindByUsername(ctx context.Context, username string) (*models.User, error) {
-	var user models.User
-	err := r.db.WithContext(ctx).
-		Preload("Role").
-		Where("username = ?", username).
-		First(&user).Error
-	if err != nil {
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, constErr.ErrUserNotFound
-		}
-		return nil, commonErr.WrapError(constErr.ErrSQLError)
-	}
-
-	return &user, nil
 }
 
 // Register implements [IUserRepository].
@@ -104,17 +68,53 @@ func (r *UserRepository) Update(ctx context.Context, req *dto.UpdateUserRequest,
 	return &user, nil
 }
 
-type IUserRepository interface {
-	Register(context.Context, *dto.RegisterRequest) (*models.User, error)
-	Update(context.Context, *dto.UpdateUserRequest, string) (*models.User, error)
-	FindByUsername(context.Context, string) (*models.User, error)
-	FindByEmail(context.Context, string) (*models.User, error)
-	FindByUUID(context.Context, string) (*models.User, error)
+// FindByUsername implements [IUserRepository].
+func (r *UserRepository) FindByUsername(ctx context.Context, username string) (*models.User, error) {
+	var user models.User
+	err := r.db.WithContext(ctx).
+		Preload("Role").
+		Where("username = ?", username).
+		First(&user).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, constErr.ErrUserNotFound
+		}
+		return nil, commonErr.WrapError(constErr.ErrSQLError)
+	}
+
+	return &user, nil
 }
 
-// Constructor
-func NewUserRepository(db *gorm.DB) IUserRepository {
-	return &UserRepository{
-		db: db,
+// FindByEmail implements [IUserRepository].
+func (r *UserRepository) FindByEmail(ctx context.Context, email string) (*models.User, error) {
+	var user models.User
+	err := r.db.WithContext(ctx).
+		Preload("Role").
+		Where("email = ?", email).
+		First(&user).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, constErr.ErrUserNotFound
+		}
+		return nil, commonErr.WrapError(constErr.ErrSQLError)
 	}
+
+	return &user, nil
+}
+
+// FindByUUID implements [IUserRepository].
+func (r *UserRepository) FindByUUID(ctx context.Context, uuid string) (*models.User, error) {
+	var user models.User
+	err := r.db.WithContext(ctx).
+		Preload("Role").
+		Where("uuid = ?", uuid).
+		First(&user).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, constErr.ErrUserNotFound
+		}
+		return nil, commonErr.WrapError(constErr.ErrSQLError)
+	}
+
+	return &user, nil
 }

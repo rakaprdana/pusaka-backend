@@ -15,42 +15,16 @@ type UserController struct {
 	service services.IServiceRegistry
 }
 
-// GetUserByUUID implements [IUserController].
-func (u *UserController) GetUserByUUID(ctx *gin.Context) {
-	user, err := u.service.GetUser().GetUserByUUID(ctx.Request.Context(), ctx.Param("uuid"))
-	if err != nil {
-		response.HttpResponse(response.ParamHTTPResp{
-			Code: http.StatusBadRequest,
-			Err:  err,
-			Gin:  ctx,
-		})
-		return
-	}
-
-	response.HttpResponse(response.ParamHTTPResp{
-		Code: http.StatusOK,
-		Data: user,
-		Gin:  ctx,
-	})
+type IUserController interface {
+	Login(*gin.Context)
+	Register(*gin.Context)
+	Update(*gin.Context)
+	GetUserLogin(*gin.Context)
+	GetUserByUUID(*gin.Context)
 }
 
-// GetUserLogin implements [IUserController].
-func (u *UserController) GetUserLogin(ctx *gin.Context) {
-	user, err := u.service.GetUser().GetUserLogin(ctx.Request.Context())
-	if err != nil {
-		response.HttpResponse(response.ParamHTTPResp{
-			Code: http.StatusBadRequest,
-			Err:  err,
-			Gin:  ctx,
-		})
-		return
-	}
-
-	response.HttpResponse(response.ParamHTTPResp{
-		Code: http.StatusOK,
-		Data: user,
-		Gin:  ctx,
-	})
+func NewUserController(service services.IServiceRegistry) IUserController {
+	return &UserController{service: service}
 }
 
 // Login implements [IUserController].
@@ -194,14 +168,40 @@ func (u *UserController) Update(ctx *gin.Context) {
 
 }
 
-type IUserController interface {
-	Login(*gin.Context)
-	Register(*gin.Context)
-	Update(*gin.Context)
-	GetUserLogin(*gin.Context)
-	GetUserByUUID(*gin.Context)
+// GetUserLogin implements [IUserController].
+func (u *UserController) GetUserLogin(ctx *gin.Context) {
+	user, err := u.service.GetUser().GetUserLogin(ctx.Request.Context())
+	if err != nil {
+		response.HttpResponse(response.ParamHTTPResp{
+			Code: http.StatusBadRequest,
+			Err:  err,
+			Gin:  ctx,
+		})
+		return
+	}
+
+	response.HttpResponse(response.ParamHTTPResp{
+		Code: http.StatusOK,
+		Data: user,
+		Gin:  ctx,
+	})
 }
 
-func NewUserController(service services.IServiceRegistry) IUserController {
-	return &UserController{service: service}
+// GetUserByUUID implements [IUserController].
+func (u *UserController) GetUserByUUID(ctx *gin.Context) {
+	user, err := u.service.GetUser().GetUserByUUID(ctx.Request.Context(), ctx.Param("uuid"))
+	if err != nil {
+		response.HttpResponse(response.ParamHTTPResp{
+			Code: http.StatusBadRequest,
+			Err:  err,
+			Gin:  ctx,
+		})
+		return
+	}
+
+	response.HttpResponse(response.ParamHTTPResp{
+		Code: http.StatusOK,
+		Data: user,
+		Gin:  ctx,
+	})
 }
